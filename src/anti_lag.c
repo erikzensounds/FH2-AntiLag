@@ -95,7 +95,8 @@ void *entry_hook_install(unsigned char *,size_t,uint32_t,const unsigned char *,u
 #include "turbo_ui.h"
 __declspec(dllexport) BOOL WINAPI FH2PluginInitialize(const FH2PluginContext *ctx){
     if(!ctx || ctx->size<sizeof(*ctx) || ctx->api_version!=1 || ctx->adapter!=FH2_PLUGIN_AZIMUTH ||
-       ctx->game_image_size!=0x3a18000 || !ctx->game_image || !ctx->extra_options_version || strcmp(ctx->extra_options_version,"0.4.4"))return FALSE;
+       ctx->game_image_size!=0x3a18000 || !ctx->game_image || !ctx->extra_options_version ||
+       (strcmp(ctx->extra_options_version,"0.4.4") && strcmp(ctx->extra_options_version,"0.6.1")))return FALSE;
     context=ctx;image=ctx->game_image;
     for(unsigned i=0;i<sizeof signatures/sizeof *signatures;i++)if(memcmp(image+signatures[i].rva,signatures[i].bytes,16)){
         log_line("ANTI-LAG: native code changed or owned by another mod; initialization refused.\r\n");return FALSE;
